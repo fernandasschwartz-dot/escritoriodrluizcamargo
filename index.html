@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>🥋 Dr. Luiz Fernando Reis Camargo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --bg:#0b1220;
+ --card:#ffffff;
+ --primary:#2563eb;
+ --primary-soft:#eaf1ff;
+ --danger:#fee2e2;
+ --warn:#fff7ed;
+ --ok:#e7fdf2;
+ --border:#cbd5f5;
+}
+
+body{
+ margin:0;
+ background:var(--bg);
+ font-family:Poppins,sans-serif;
+ color:#e5e7eb;
+}
+
+header{
+ background:#020617;
+ padding:22px;
+ text-align:center;
+ font-size:26px;
+ font-weight:600;
+}
+
+.container{
+ max-width:1900px;
+ margin:auto;
+ padding:20px;
+}
+
+.card{
+ background:var(--card);
+ color:#111;
+ border-radius:16px;
+ padding:20px;
+ margin-bottom:22px;
+ box-shadow:0 10px 30px rgba(0,0,0,.25);
+}
+
+h2{margin-top:0}
+
+label{
+ font-size:13px;
+ font-weight:500;
+ display:block;
+ margin-bottom:4px;
+}
+
+input,select,textarea{
+ width:100%;
+ padding:9px 12px;
+ border-radius:10px;
+ border:1px solid var(--border);
+ font-family:Poppins,sans-serif;
+}
+
+textarea{resize:vertical}
+
+button{
+ border:none;
+ border-radius:10px;
+ padding:7px 14px;
+ font-weight:500;
+ cursor:pointer;
+}
+
+.btn-primary{background:var(--primary);color:#fff}
+.btn-danger{background:#dc2626;color:#fff}
+
+table{
+ width:100%;
+ border-collapse:collapse;
+ font-size:13px;
+}
+
+th,td{
+ padding:8px;
+ border-bottom:1px solid #e5e7eb;
+ text-align:center;
+ vertical-align:top;
+}
+
+.row-ok{background:var(--ok)}
+.row-warn{background:var(--warn)}
+.row-danger{background:var(--danger)}
+
+.panel-filters{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:14px;
+ flex-wrap:wrap;
+ margin-bottom:14px;
+}
+
+.filter-group{
+ display:flex;
+ gap:8px;
+ flex-wrap:wrap;
+}
+
+.pill{
+ padding:6px 14px;
+ border-radius:999px;
+ font-size:13px;
+ cursor:pointer;
+ background:var(--primary-soft);
+ border:1px solid var(--border);
+}
+
+.pill.active{
+ background:var(--primary);
+ color:#fff;
+}
+
+.counter{
+ background:#fff;
+ font-size:11px;
+ padding:2px 6px;
+ border-radius:999px;
+ font-weight:600;
+}
+
+footer{
+ text-align:center;
+ font-size:12px;
+ color:#94a3b8;
+ margin:30px 0;
+}
+</style>
+</head>
+
+<body>
+
+<header>🥋 Dr. Luiz Fernando Reis Camargo<br>Gerenciador de Imóveis</header>
+
+<div class="container">
+
+<!-- CADASTRO -->
+<div class="card">
+<h2>🧾 Cadastro de Contrato de Locação</h2>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+
+<div>
+<label>👩‍⚖️ Nome do inquilino</label>
+<input id="nome">
+</div>
+
+<div>
+<label>🏠 Imóvel / sala</label>
+<input id="imovel">
+</div>
+
+<div>
+<label>🌍 Cidade</label>
+<input id="cidade">
+</div>
+
+<div>
+<label>💰 Valor anterior do aluguel</label>
+<input id="valorAnterior" type="number">
+</div>
+
+<div>
+<label>💰 Valor atual do aluguel</label>
+<input id="valorAtual" type="number">
+</div>
+
+<div>
+<label>📈 Possui reajuste?</label>
+<select id="temReajuste">
+<option>Não</option>
+<option>Sim</option>
+</select>
+</div>
+
+<div>
+<label>📅 Data-base do reajuste</label>
+<input id="dataReajuste" type="date">
+</div>
+
+<div>
+<label>📊 Índice de reajuste</label>
+<select id="indiceReajuste">
+<option>IPCA</option>
+<option>IGP-M</option>
+<option>Outro</option>
+</select>
+</div>
+
+<div>
+<label>📅 Data final do contrato</label>
+<input id="fim" type="date">
+</div>
+
+<div>
+<label>📆 Dia de vencimento mensal</label>
+<input id="vencimento" type="number" value="10">
+</div>
+
+<div>
+<label>🏦 Conta bancária de recebimento</label>
+<input id="conta">
+</div>
+
+<div>
+<label>💳 Aluguel pago neste mês?</label>
+<select id="pago">
+<option>Não</option>
+<option>Sim</option>
+</select>
+</div>
+
+<div>
+<label>🏛️ Valor do IPTU</label>
+<input id="iptuValor" type="number">
+</div>
+
+<div>
+<label>🏛️ IPTU pago?</label>
+<select id="iptuPago">
+<option>Não</option>
+<option>Sim</option>
+</select>
+</div>
+
+<div>
+<label>🏢 Valor do condomínio</label>
+<input id="condValor" type="number">
+</div>
+
+<div>
+<label>🏢 Condomínio pago?</label>
+<select id="condPago">
+<option>Não</option>
+<option>Sim</option>
+</select>
+</div>
+
+<div style="grid-column:1/3">
+<label>📝 Observações</label>
+<textarea id="obs"></textarea>
+</div>
+
+</div>
+
+<br>
+<button class="btn-primary" onclick="salvar()">💾 Salvar contrato</button>
+<button class="btn-primary" onclick="abrirPDF()">📄 PDF geral</button>
+</div>
+
+<!-- FILTROS + PAINEL -->
+<div class="card">
+
+<div class="panel-filters">
+<div class="filter-group">
+<button class="pill active" onclick="setFiltro('todos',this)">🔁 Todas <span class="counter" id="c-todos">0</span></button>
+<button class="pill" onclick="setFiltro('atraso',this)">🔴 Em atraso <span class="counter" id="c-atraso">0</span></button>
+<button class="pill" onclick="setFiltro('vencer',this)">📄 A vencer <span class="counter" id="c-vencer">0</span></button>
+<button class="pill" onclick="setFiltro('emdia',this)">🟢 Em dia <span class="counter" id="c-emdia">0</span></button>
+</div>
+
+<input id="busca" placeholder="🔍 Buscar por inquilino, imóvel ou conta" onkeyup="listar()">
+</div>
+
+<table>
+<thead>
+<tr>
+<th>Inquilino</th>
+<th>Imóvel</th>
+<th>Valor</th>
+<th>📈 Reajuste</th>
+<th>Fim</th>
+<th>Atraso</th>
+<th>Conta</th>
+<th>IPTU</th>
+<th>Cond.</th>
+<th>📝 Observações</th>
+<th>🚨 Alerta</th>
+<th>✏️</th>
+<th>🗑️</th>
+</tr>
+</thead>
+<tbody id="lista"></tbody>
+</table>
+
+</div>
+
+<!-- BACKUP -->
+<div class="card">
+<h2>📦 Backup do sistema</h2>
+<button class="btn-primary" onclick="exportarJSON()">📤 Exportar backup</button><br><br>
+<input type="file" accept=".json" onchange="importarJSON(event)">
+</div>
+
+<footer>Criado por Dra. Schwartz</footer>
+
+</div>
+
+<script>
+let contratos = JSON.parse(localStorage.getItem("contratos")) || [];
+let filtroAtivo="todos";
+const dias=(a,b)=>Math.ceil((a-b)/(1000*60*60*24));
+
+function analisar(c){
+ const hoje=new Date();
+ const venc=new Date(hoje.getFullYear(),hoje.getMonth(),c.vencimento||10);
+ const atraso=c.pago==="Sim"?0:Math.max(0,dias(hoje,venc));
+ const diasRest=dias(new Date(c.fim),hoje);
+
+ let nivel=0,alerta="🟢 Em dia";
+
+ if(atraso>0){nivel=4;alerta=`🔴 Aluguel em atraso (${atraso})`;}
+ else if(diasRest<=30){nivel=3;alerta="🔴 Contrato a vencer";}
+ else if(c.temReajuste==="Sim" && c.dataReajuste && dias(new Date(),new Date(c.dataReajuste))<=0){
+  nivel=2;alerta="🟠 Reajuste anual pendente";
+ }
+ else if(c.iptuPago==="Não"||c.condPago==="Não"){
+  nivel=1;alerta="🟠 Pendência IPTU/Condomínio";
+ }
+
+ return {nivel,atraso,alerta};
+}
+
+function setFiltro(f,el){
+ filtroAtivo=f;
+ document.querySelectorAll(".pill").forEach(p=>p.classList.remove("active"));
+ el.classList.add("active");
+ listar();
+}
+
+function listar(){
+ lista.innerHTML="";
+ let dados=contratos.map((c,i)=>({...c,index:i,...analisar(c)}));
+
+ document.getElementById("c-todos").innerText=dados.length;
+ document.getElementById("c-atraso").innerText=dados.filter(d=>d.atraso>0).length;
+ document.getElementById("c-vencer").innerText=dados.filter(d=>d.nivel>=2).length;
+ document.getElementById("c-emdia").innerText=dados.filter(d=>d.nivel===0).length;
+
+ dados=dados.filter(d=>{
+  if(!Object.values(d).join(" ").toLowerCase().includes(busca.value.toLowerCase())) return false;
+  if(filtroAtivo==="atraso") return d.atraso>0;
+  if(filtroAtivo==="emdia") return d.nivel===0;
+  return true;
+ });
+
+ dados.sort((a,b)=>b.nivel-a.nivel||b.atraso-a.atraso);
+
+ dados.forEach(d=>{
+  lista.innerHTML+=`
+  <tr class="${d.nivel>=3?"row-danger":d.nivel>=2?"row-warn":"row-ok"}">
+   <td>${d.nome}</td>
+   <td>${d.imovel}</td>
+   <td>R$ ${d.valorAtual}</td>
+   <td>${d.temReajuste} (${d.indiceReajuste||"-"})</td>
+   <td>${d.fim}</td>
+   <td>${d.atraso}</td>
+   <td>${d.conta}</td>
+   <td>${d.iptuPago}</td>
+   <td>${d.condPago}</td>
+   <td style="text-align:left">${d.obs || "-"}</td>
+   <td><strong>${d.alerta}</strong></td>
+   <td><button onclick="editar(${d.index})">✏️</button></td>
+   <td><button class="btn-danger" onclick="remover(${d.index})">🗑️</button></td>
+  </tr>`;
+ });
+}
+
+function salvar(){
+ contratos.push({
+  nome:nome.value,
+  imovel:imovel.value,
+  cidade:cidade.value,
+  valorAnterior:valorAnterior.value,
+  valorAtual:valorAtual.value,
+  temReajuste:temReajuste.value,
+  dataReajuste:dataReajuste.value,
+  indiceReajuste:indiceReajuste.value,
+  fim:fim.value,
+  vencimento:vencimento.value,
+  conta:conta.value,
+  pago:pago.value,
+  iptuValor:iptuValor.value,
+  iptuPago:iptuPago.value,
+  condValor:condValor.value,
+  condPago:condPago.value,
+  obs:obs.value
+ });
+ localStorage.setItem("contratos",JSON.stringify(contratos));
+ listar();
+}
+
+function editar(i){
+ const c=contratos[i];
+ Object.entries(c).forEach(([k,v])=>document.getElementById(k)&&(document.getElementById(k).value=v));
+ contratos.splice(i,1);
+ listar();
+}
+
+function remover(i){
+ if(confirm("Remover contrato?")){
+  contratos.splice(i,1);
+  localStorage.setItem("contratos",JSON.stringify(contratos));
+  listar();
+ }
+}
+
+function exportarJSON(){
+ const blob=new Blob([JSON.stringify(contratos,null,2)],{type:"application/json"});
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(blob);
+ a.download="backup_contratos.json";
+ a.click();
+}
+
+function importarJSON(e){
+ const r=new FileReader();
+ r.onload=x=>{
+  contratos=JSON.parse(x.target.result);
+  localStorage.setItem("contratos",JSON.stringify(contratos));
+  listar();
+ };
+ r.readAsText(e.target.files[0]);
+}
+
+function abrirPDF(){
+ let dados=contratos.map(c=>({...c,...analisar(c)}))
+ .sort((a,b)=>b.nivel-a.nivel||b.atraso-a.atraso);
+
+ const w=window.open("");
+ let h="<h2>Relatório Geral</h2><table border='1' cellpadding='6'><tr>"+
+ "<th>Inquilino</th><th>Imóvel</th><th>Valor Ant.</th><th>Valor Atual</th>"+
+ "<th>Reajuste</th><th>Fim</th><th>Atraso</th>"+
+ "<th>Conta</th><th>IPTU</th><th>Condomínio</th><th>Observações</th><th>Alerta</th></tr>";
+
+ dados.forEach(d=>{
+  h+=`<tr>
+  <td>${d.nome}</td>
+  <td>${d.imovel}</td>
+  <td>${d.valorAnterior}</td>
+  <td>${d.valorAtual}</td>
+  <td>${d.temReajuste} (${d.indiceReajuste})</td>
+  <td>${d.fim}</td>
+  <td>${d.atraso}</td>
+  <td>${d.conta}</td>
+  <td>${d.iptuPago}</td>
+  <td>${d.condPago}</td>
+  <td>${d.obs || "-"}</td>
+  <td>${d.alerta}</td>
+  </tr>`;
+ });
+ w.document.write(h+"</table>");
+}
+
+listar();
+</script>
+
+</body>
+</html>
